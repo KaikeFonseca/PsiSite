@@ -1,0 +1,69 @@
+backend:
+  name: github
+  repo: KaikeFonseca/PsiSite
+  branch: master
+  base_url: https://www.gigliollapsi.com
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "content: cria {{collection}} {{slug}}"
+    update: "content: atualiza {{collection}} {{slug}}"
+    delete: "content: remove {{collection}} {{slug}}"
+    uploadMedia: "content: envia {{path}}"
+    deleteMedia: "content: remove {{path}}"
+
+locale: pt
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: posts
+    label: Posts
+    label_singular: Post
+    folder: content/posts
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    sortable_fields: [date, title]
+    summary: "{{title}} — {{date | date('DD/MM/YYYY')}}"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: slug, label: "Endereço (slug)", widget: string, hint: "Usado na URL: /blog/endereco-do-post. Só letras minúsculas, números e hífens.", pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use só letras minúsculas, números e hífens"] }
+      - { name: date, label: Data de publicação, widget: datetime }
+      - { name: draft, label: Rascunho (não aparece no site), widget: boolean, default: false }
+      - { name: category, label: Categoria, widget: select, required: false, options: ["Psicanálise", "Autonomia emocional", "Relacionamentos"] }
+      - { name: excerpt, label: Resumo, widget: text }
+      - { name: cover, label: Imagem de capa, widget: image, required: false }
+      - { name: coverAlt, label: Descrição da imagem de capa, widget: string, required: false }
+      - { name: authorName, label: Autora, widget: string, default: Fernanda Gigliolla }
+      - { name: content, label: Texto, widget: text, hint: "Separe parágrafos com uma linha em branco." }
+      - { name: seoTitle, label: Título para o Google, widget: string, required: false }
+      - { name: seoDescription, label: Descrição para o Google, widget: text, required: false }
+      - { name: canonicalUrl, label: URL canônica, widget: string, required: false }
+
+  - name: pages
+    label: Páginas
+    files:
+      - name: home
+        label: Página inicial
+        file: content/home.json
+        fields:
+          - { name: heroEyebrow, label: Frase acima do título, widget: string }
+          - { name: heroTitle, label: Título principal, widget: string }
+          - { name: heroDescription, label: Descrição principal, widget: text }
+          - { name: heroImage, label: Foto principal, widget: image, required: false }
+          - { name: aboutTitle, label: "Título do 'Sobre mim'", widget: string }
+          - { name: aboutDescription, label: "Texto do 'Sobre mim'", widget: text }
+          - { name: aboutImage, label: "Foto do 'Sobre mim'", widget: image, required: false }
+      - name: services
+        label: Serviços
+        file: content/services.json
+        fields:
+          - name: items
+            label: Serviços
+            widget: list
+            fields:
+              - { name: title, label: Título, widget: string }
+              - { name: description, label: Descrição, widget: text }
+              - { name: icon, label: Ícone, widget: select, options: [{ label: Globo, value: Globe2 }, { label: Check, value: CircleCheckBig }, { label: Coração, value: MessageSquareHeart }] }

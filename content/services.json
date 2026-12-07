@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "title": "Sessões Online",
+      "description": "Atendimento com flexibilidade, conforto e privacidade para a sua rotina.",
+      "icon": "Globe2"
+    },
+    {
+      "title": "Acolhimento Focado",
+      "description": "Uma condução sensível para momentos de dor, dúvida e recomeço.",
+      "icon": "CircleCheckBig"
+    },
+    {
+      "title": "Escuta Psicanalítica",
+      "description": "Espaço de fala e elaboração para fortalecer sua autonomia emocional.",
+      "icon": "MessageSquareHeart"
+    }
+  ]
+}

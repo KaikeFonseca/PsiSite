@@ -1,9 +1,9 @@
-import { getPostField, getPosts } from "../lib/strapi";
+import { getPosts } from "../lib/content";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.gigliollapsi.com";
 
-export default async function sitemap() {
-	const posts = await getPosts();
+export default function sitemap() {
+	const posts = getPosts();
 
 	return [
 		{
@@ -18,16 +18,11 @@ export default async function sitemap() {
 			changeFrequency: "weekly",
 			priority: 0.8,
 		},
-		...posts.flatMap((post) => {
-			const slug = getPostField(post, "slug");
-			return slug
-				? [{
-						url: `${siteUrl}/blog/${slug}`,
-						lastModified: getPostField(post, "updatedAt") || new Date(),
-						changeFrequency: "monthly",
-						priority: 0.7,
-					}]
-				: [];
-		}),
+		...posts.map((post) => ({
+			url: `${siteUrl}/blog/${post.slug}`,
+			lastModified: post.date || new Date(),
+			changeFrequency: "monthly",
+			priority: 0.7,
+		})),
 	];
 }

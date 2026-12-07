@@ -1,5 +1,4 @@
 import { CircleCheckBig, Globe2, MessageSquareHeart } from "lucide-react";
-import { getPostField } from "../lib/strapi";
 
 const services = [
 	{
@@ -40,10 +39,9 @@ function Services({ content = [] }) {
 
 			<div className="mt-8 grid gap-5 md:grid-cols-3">
 				{items.map((service, index) => {
-					const title = getPostField(service, "title");
-					const description = getPostField(service, "description");
+					const { title, description } = service;
 					const Icon =
-						icons[getPostField(service, "icon")] ||
+						icons[service.icon] ||
 						services[index % services.length].icon;
 
 					return (

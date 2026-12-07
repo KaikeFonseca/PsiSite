@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getPostCategory, getPostCover, getPostField, getPosts, getStrapiMediaUrl } from "../../lib/strapi";
+import { getPosts } from "../../lib/content";
 import Image from "next/image";
 
 export const metadata = {
@@ -8,11 +8,8 @@ export const metadata = {
 	alternates: { canonical: "/blog" },
 };
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
-export default async function BlogPage() {
-	const posts = await getPosts();
+export default function BlogPage() {
+	const posts = getPosts();
 
 	return (
 		<main className="mx-auto min-h-screen w-full max-w-6xl px-5 py-16 sm:px-8 lg:px-10">
@@ -31,22 +28,18 @@ export default async function BlogPage() {
 			{posts.length > 0 ? (
 				<div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 					{posts.map((post) => {
-						const title = getPostField(post, "title");
-						const slug = getPostField(post, "slug");
-						const excerpt = getPostField(post, "excerpt");
-						const coverUrl = getStrapiMediaUrl(getPostCover(post));
-						const category = getPostCategory(post);
+						const { title, slug, excerpt, cover: coverUrl, category } = post;
 
 						return (
 							<article
-								key={post.documentId || post.id || slug}
+								key={slug}
 								className="overflow-hidden rounded-[1.5rem] border border-sand-200 bg-white/75 shadow-soft"
 							>
 								{coverUrl ? (
 									<div className="relative aspect-[16/10] bg-sand-100">
 										<Image
 											src={coverUrl}
-											alt={getPostField(post, "coverAlt") || title}
+											alt={post.coverAlt || title}
 											fill
 											className="object-cover"
 											sizes="(max-width: 768px) 100vw, 33vw"
@@ -56,7 +49,7 @@ export default async function BlogPage() {
 								<div className="space-y-4 p-6">
 									{category ? (
 										<p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-600">
-											{getPostField(category, "name")}
+											{category}
 										</p>
 									) : null}
 									<h2 className="text-2xl font-semibold text-ink">{title}</h2>

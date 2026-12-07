@@ -1,64 +1,40 @@
 # PsiSite
 
-Site público em Next.js com CMS Strapi em monorepo.
+Site público em Next.js. O conteúdo fica no próprio repositório, em `content/`, e é editado pelo painel em `/admin` (Sveltia CMS).
 
 ## Desenvolvimento
 
-Instale as dependências do site e do CMS:
-
 ```bash
 npm install
-npm --prefix apps/cms install
-```
-
-Copie `.env.local.example` para `.env.local` e preencha `STRAPI_API_TOKEN` depois de criar um token no painel do Strapi.
-
-Inicie o CMS:
-
-```bash
-npm run cms:dev
-```
-
-Acesse `http://localhost:1337/admin`, crie o primeiro usuário administrador e configure o token em **Settings > API Tokens**. Para o token usado pelo site, escolha acesso somente de leitura.
-
-Em outro terminal, inicie o site:
-
-```bash
 npm run dev
 ```
 
-O site ficará em `http://localhost:3000`.
+O site fica em `http://localhost:3000`.
 
 ## Conteúdo
 
-No Strapi, publique os conteúdos de:
+- `content/home.json`: textos e fotos da página inicial
+- `content/services.json`: serviços
+- `content/posts/*.json`: posts do blog (`draft: true` esconde o post)
+- `public/uploads/`: imagens enviadas pelo painel
 
-- Página inicial
-- Serviços
-- Configurações do site
-- Categorias
-- Posts
+Cada alteração salva no painel vira um commit na branch `master`, e a Vercel publica o site sozinha (leva cerca de 1 minuto).
 
-A home usa fallback local enquanto o CMS não tiver conteúdo publicado ou estiver indisponível. Posts publicados aparecem em `/blog` e em `/blog/[slug]`.
+Para editar localmente sem login, abra `http://localhost:3000/admin` no Chrome ou Edge e escolha **Work with Local Repository**, selecionando a pasta do projeto.
+
+## Login do painel em produção
+
+O login usa o GitHub. Configuração feita uma única vez:
+
+1. No GitHub, vá em **Settings > Developer settings > OAuth Apps > New OAuth App**.
+   - Homepage URL: `https://www.gigliollapsi.com`
+   - Authorization callback URL: `https://www.gigliollapsi.com/api/callback`
+2. Copie o Client ID e gere um Client Secret.
+3. Na Vercel, configure as variáveis `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` e faça um novo deploy.
+4. Quem for editar precisa de uma conta no GitHub com permissão de escrita no repositório.
 
 ## Validação
 
 ```bash
 npm run build
-npm run cms:build
 ```
-
-Em produção, hospede o Next.js na Vercel e o Strapi separadamente com PostgreSQL e armazenamento persistente para uploads. Configure `STRAPI_URL`, `STRAPI_API_TOKEN` e `NEXT_PUBLIC_SITE_URL` no ambiente da Vercel.
-
-## Opção gratuita de deploy do CMS
-
-Para começar sem custo fixo:
-
-1. Crie um projeto gratuito no [Neon](https://neon.tech) e copie a connection string PostgreSQL.
-2. Crie uma conta gratuita no [Cloudinary](https://cloudinary.com) e copie `cloud name`, `API key` e `API secret`.
-3. No [Render](https://render.com), escolha **New > Blueprint** e selecione este repositório. O arquivo `render.yaml` cria o Strapi como Web Service Free.
-4. Preencha no Render as variáveis secretas `DATABASE_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET`.
-5. Após o deploy, abra a URL gerada pelo Render em `/admin` e crie o usuário da sua mãe.
-6. Configure `STRAPI_URL` na Vercel com a URL pública do Render e crie um API Token somente de leitura no Strapi. Esse token deve ser salvo como `STRAPI_API_TOKEN` na Vercel, nunca no GitHub.
-
-O plano gratuito do Render pode dormir após 15 minutos sem acesso, causando cerca de um minuto de espera na primeira abertura. O Neon Free inclui 1 GB de PostgreSQL por projeto e pode suspender o banco após inatividade. O Cloudinary mantém as imagens fora do filesystem temporário do Render.

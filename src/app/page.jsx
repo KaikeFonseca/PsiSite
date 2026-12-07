@@ -3,10 +3,11 @@ import FloatingWhatsApp from "../components/FloatingWhatsApp";
 import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import Services from "../components/Services";
-import { getHomePage, getServices } from "../lib/strapi";
+import { getHomePage, getServices } from "../lib/content";
 
-export default async function HomePage() {
-	const [homePage, services] = await Promise.all([getHomePage(), getServices()]);
+export default function HomePage() {
+	const homePage = getHomePage();
+	const services = getServices();
 
 	return (
 		<div className="relative min-h-screen overflow-hidden bg-hero-texture text-ink">

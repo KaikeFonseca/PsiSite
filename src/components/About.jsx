@@ -1,10 +1,8 @@
 import Image from "next/image";
 import fernandaSecondPhoto from "../assets/fernanda-psi.jpeg";
-import { getPostField, getStrapiMediaUrl } from "../lib/strapi";
 
 function About({ content }) {
-	const aboutImage = getPostField(content, "aboutImage");
-	const imageUrl = getStrapiMediaUrl(aboutImage?.data || aboutImage);
+	const imageUrl = content?.aboutImage;
 
 	return (
 		<section className="mx-auto w-full max-w-6xl px-5 pb-6 sm:px-8 lg:px-10 lg:pb-10">
@@ -16,6 +14,8 @@ function About({ content }) {
 								src={imageUrl || fernandaSecondPhoto}
 								alt="Fernanda Gigliolla, Psicanalista"
 								className="h-full w-full object-cover"
+								width={imageUrl ? 800 : undefined}
+								height={imageUrl ? 1000 : undefined}
 								loading="lazy"
 								sizes="(max-width: 1024px) 100vw, 30vw"
 							/>
@@ -28,11 +28,11 @@ function About({ content }) {
 						Sobre mim
 					</p>
 					<h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-						{getPostField(content, "aboutTitle") ||
+						{content?.aboutTitle ||
 							"Um cuidado que acolhe sem pressa e sem julgamentos"}
 					</h2>
 					<p className="max-w-2xl text-base leading-8 text-stone-600 sm:text-lg">
-						{getPostField(content, "aboutDescription") ||
+						{content?.aboutDescription ||
 							"Sou Fernanda Gigliolla, psicanalista em Sorocaba, dedicada a ajudar pessoas a resgatarem sua autonomia emocional, especialmente após vivenciarem relacionamentos abusivos. Também ofereço atendimento online, sempre com escuta e sem julgamentos."}
 					</p>
 					<div className="grid gap-4 sm:grid-cols-3">
